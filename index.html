@@ -47,10 +47,10 @@ h2{font-size:clamp(38px,5vw,76px);line-height:1.06;max-width:1300px}
 .rv.in{opacity:1;transform:none}
 
 /* ===== INTRO MATRIX ===== */
-#intro{position:fixed;inset:0;z-index:100;background:var(--deep);display:grid;place-items:center;transition:opacity 1.2s ease,visibility 1.2s}
+#intro{position:fixed;inset:0;z-index:100;background:var(--deep);display:grid;place-items:center;transition:opacity .8s ease,visibility .8s}
 #intro.out{opacity:0;visibility:hidden}
 #mx{position:absolute;inset:0;width:100%;height:100%}
-#intro .t{position:relative;text-align:center;opacity:0;transition:opacity 1s,letter-spacing 2.2s cubic-bezier(.2,.7,.2,1);letter-spacing:.6em}
+#intro .t{position:relative;text-align:center;opacity:0;transition:opacity .7s,letter-spacing 1.6s cubic-bezier(.2,.7,.2,1);letter-spacing:.6em}
 #intro.show .t{opacity:1;letter-spacing:.32em}
 #intro .t b{display:block;font-family:Serif;font-weight:300;font-size:clamp(44px,8vw,120px);letter-spacing:.06em;color:#F1ECE1;text-transform:none}
 #intro .t b em{color:var(--gold)}
@@ -89,7 +89,7 @@ nav .btn{padding:11px 20px;font-size:12px}
 @keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ===== FACTS ===== */
-#facts{background:var(--deep);overflow:hidden;padding-top:clamp(80px,10vw,140px)}
+#facts{background:var(--navy);overflow:hidden;padding-top:clamp(50px,6vw,90px)}
 #mx2{position:absolute;inset:0;width:100%;height:100%;opacity:.22}
 #facts>*{position:relative}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-top:1px solid var(--lineD)}
@@ -170,11 +170,11 @@ footer{padding:34px var(--pad);border-top:1px solid var(--lineD);display:flex;ju
 
 
 /* ===== BRIDGE ===== */
-#bridge{background:var(--deep);padding-top:clamp(80px,9vw,140px);padding-bottom:clamp(60px,7vw,110px);overflow:hidden;text-align:center}
+#bridge{background:var(--deep);padding-top:clamp(70px,8vw,120px);padding-bottom:clamp(40px,5vw,70px);overflow:hidden;text-align:center}
 #bridge h2{margin:0 auto}
 #bridge .k{justify-content:center}#bridge .k:after{content:"";width:44px;height:1px;background:currentColor}
 #bridge .lead{margin:24px auto 0}
-.map{width:100%;max-width:1400px;margin:40px auto 0;display:block;overflow:visible}
+.map{width:100%;max-width:1400px;margin:28px auto 0;display:block;overflow:visible}
 .map .arc{fill:none;stroke:var(--gold);stroke-width:1.6;stroke-dasharray:1400;stroke-dashoffset:1400;transition:stroke-dashoffset 2.6s cubic-bezier(.6,0,.2,1)}
 .map .arc2{fill:none;stroke:rgba(211,178,122,.18);stroke-width:1;stroke-dasharray:3 9}
 .map.in .arc{stroke-dashoffset:0}
@@ -244,7 +244,7 @@ footer{padding:34px var(--pad);border-top:1px solid var(--lineD);display:flex;ju
   <div class="k rv">Идея</div>
   <h2 class="split">Мост между российским бизнесом <em>и рынком Армении</em></h2>
   <p class="lead rv">Компания приходит с продуктом — и получает всё, чтобы её поняли и выбрали в Армении.</p>
-  <svg class="map" id="map" viewBox="0 0 1400 420" aria-hidden="true">
+  <svg class="map" id="map" viewBox="0 105 1400 320" aria-hidden="true">
     <path class="arc2" d="M250 330 Q700 -40 1150 330"/>
     <path class="arc" id="arc" d="M250 330 Q700 -40 1150 330"/>
     <g class="city"><circle class="p" cx="250" cy="330" r="7"/><circle class="c" cx="250" cy="330" r="7"/><text x="250" y="385" text-anchor="middle">Москва</text><text class="s" x="250" y="410" text-anchor="middle">Россия</text></g>
@@ -259,7 +259,6 @@ footer{padding:34px var(--pad);border-top:1px solid var(--lineD);display:flex;ju
 
 <!-- FACTS -->
 <section id="facts">
-  <canvas id="mx2"></canvas>
   <div class="k rv">Коротко в цифрах</div>
   <h2 class="split">Всё, что нужно для выхода на рынок, — <em>в одних руках</em></h2>
   <div class="nums">
@@ -373,10 +372,10 @@ function rain(cv,opt){const c=cv.getContext('2d');let W,H,cols,drops,fs;
  requestAnimationFrame(tick);return{stop:()=>run=false}}
 const intro=document.getElementById('intro');
 const r1=rain(document.getElementById('mx'),{dt:45,sp:1,fade:'rgba(6,13,28,.12)'});
-setTimeout(()=>intro.classList.add('show'),1400);
+setTimeout(()=>intro.classList.add('show'),500);
 let done=false;const end=()=>{if(done)return;done=true;intro.classList.add('out');document.body.classList.remove('lock');setTimeout(()=>{r1.stop();},1300);heroIn()};
-setTimeout(end,4200);intro.addEventListener('click',end);addEventListener('keydown',e=>{if(!done)end()});
-rain(document.getElementById('mx2'),{dt:70,sp:.6,fade:'rgba(6,13,28,.16)'});
+setTimeout(end,2300);intro.addEventListener('click',end);addEventListener('keydown',e=>{if(!done)end()});
+
 
 /* ---------- words ---------- */
 document.querySelectorAll('.split').forEach(h=>{let n=0;const walk=el=>[...el.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.appendChild(document.createTextNode(t));return}const s=document.createElement('span');s.className='w';s.textContent=t;s.style.transitionDelay=(n++*0.07)+'s';f.appendChild(s)});c.replaceWith(f)}else walk(c)});walk(h)});
