@@ -24,7 +24,8 @@
 @font-face{font-family:Serif;font-style:italic;font-weight:300 400;src:url(a/NotoSerifDisplay-400-italic-latin.woff2) format("woff2");unicode-range:U+0000-03FF,U+2000-22FF;font-display:swap}
 :root{--navy:#0B1830;--navy2:#122446;--deep:#060d1c;--ivory:#F4EFE4;--ink:#121D36;--inkm:#5F5A4E;--goldL:#9A7840;--gold:#D3B27A;--dm:#A7B0C4;--lineD:rgba(211,178,122,.25);--lineL:rgba(154,120,64,.32);--pad:clamp(22px,6vw,120px)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;background:var(--navy)}
+html{scroll-behavior:smooth;background:var(--navy);overflow-x:hidden}
+section,footer{overflow-x:clip;max-width:100vw}
 body{font-family:Golos,"Segoe UI",system-ui,sans-serif;color:#F1ECE1;background:var(--navy);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body.lock{overflow:hidden}
 a{color:inherit;text-decoration:none}
@@ -197,7 +198,7 @@ footer{padding:34px var(--pad);border-top:1px solid var(--lineD);display:flex;ju
 #prog{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--goldL),var(--gold));z-index:60}
 #glow{position:fixed;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(211,178,122,.10),transparent 65%);mix-blend-mode:screen;transition:opacity .4s;opacity:0}
 @media (hover:hover){body.ready #glow{opacity:1}}
-@media (max-width:900px){.map{width:124%;margin-left:-12%}.map text{font-size:44px}.map text.s{font-size:20px}.map .pk text{font-size:20px}}
+@media (max-width:900px){.map{width:100%;margin-left:0}.map text{font-size:40px}.map text.s{font-size:20px}.map .pk text{font-size:24px}}
 
 @media (max-width:900px){
  nav .lk{display:none}
@@ -208,7 +209,13 @@ footer{padding:34px var(--pad);border-top:1px solid var(--lineD);display:flex;ju
  .pair,.plan,.gain,.fnd,#contact .wrap{grid-template-columns:1fr}
  .grid{grid-template-columns:1fr 1fr;grid-auto-rows:200px}
  .grid figure:nth-child(n){grid-column:span 1;grid-row:span 1}
- .grid figure:nth-child(1){grid-column:span 2;grid-row:span 1}
+ .grid{grid-auto-rows:auto}
+ figcaption{font-size:16px;padding:40px 12px 12px;hyphens:auto;overflow-wrap:anywhere}
+ .gsnd{top:10px;right:10px;padding:8px 12px;font-size:12px}
+ .grid figure:nth-child(n){aspect-ratio:3/4}
+ .grid figure:nth-child(1){grid-column:span 2;grid-row:span 1;aspect-ratio:16/11}
+ .grid figure:last-child{grid-column:span 2;aspect-ratio:16/10}
+ #hero .to .pr{display:none}
  .shots{grid-template-columns:1fr 1fr}
  .facts div{grid-template-columns:1fr;gap:6px}
  .card{grid-template-columns:1fr}.card img{width:130px}
@@ -235,7 +242,7 @@ footer{padding:34px var(--pad);border-top:1px solid var(--lineD);display:flex;ju
   <video src="a/reel.mp4" poster="a/reel.jpg" autoplay muted loop playsinline></video>
   <div class="sh"></div>
   <div class="in">
-    <div class="to"><span class="flag ru"><i></i><i></i><i></i></span>Россия · Армения<span class="flag am"><i></i><i></i><i></i></span>&nbsp;·&nbsp;Предложение о сотрудничестве</div>
+    <div class="to"><span class="flag ru"><i></i><i></i><i></i></span>Россия · Армения<span class="flag am"><i></i><i></i><i></i></span><span class="pr">&nbsp;·&nbsp;Предложение о сотрудничестве</span></div>
     <h1 class="split">Цифровой выход российского бизнеса <em>на рынок Армении</em></h1>
     <p class="lead rv">Сайт, рекламный ролик, презентация и материалы к выставке — для российской компании, которая приходит в Армению. В одном окне, на трёх языках, с помощью искусственного интеллекта.</p>
     <div class="cta rv"><a href="#facts" class="btn f">Смотреть факты</a><a href="#work" class="btn">Смотреть работы</a></div>
@@ -408,6 +415,7 @@ document.querySelectorAll('.sndf').forEach(f=>{const v=f.querySelector('video'),
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
 
 /* map, progress, glow */
+if(innerWidth<900){const m=document.getElementById('map');m.setAttribute('viewBox','170 100 1060 340');m.querySelectorAll('.pk rect').forEach(r=>{const w=+r.getAttribute('width')*1.45;r.setAttribute('width',w);r.setAttribute('x',-w/2);r.setAttribute('height',50);r.setAttribute('y',-25)});m.querySelectorAll('.pk text').forEach(t=>t.setAttribute('y',8))}
 const mo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');mo.unobserve(e.target)}}),{threshold:.35});mo.observe(document.getElementById('map'));
 const pr=document.getElementById('prog');addEventListener('scroll',()=>{pr.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
 const gl=document.getElementById('glow');addEventListener('pointermove',e=>{gl.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;document.body.classList.add('ready')},{passive:true});
