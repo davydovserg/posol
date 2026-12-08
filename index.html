@@ -132,6 +132,8 @@ nav .btn{padding:11px 20px;font-size:12px}
 .grid figure:nth-child(1){grid-column:span 4;grid-row:span 2}
 .grid figure:nth-child(2),.grid figure:nth-child(3){grid-column:span 2}
 .grid figure:nth-child(4),.grid figure:nth-child(5),.grid figure:nth-child(6){grid-column:span 2}
+.grid figure:nth-child(7),.grid figure:nth-child(8){grid-column:span 3}
+.grid figure:nth-child(9){grid-column:span 6}
 .grid video{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
 .grid figure:hover video{transform:scale(1)}
 figcaption{position:absolute;left:0;right:0;bottom:0;padding:50px 20px 16px;font-family:Serif;font-size:20px;background:linear-gradient(transparent,rgba(6,13,28,.92))}
@@ -142,6 +144,8 @@ figcaption small{display:block;font-family:Golos;color:var(--gold);font-size:11p
 .shots div:hover img{transform:translateY(-6%)}
 .shots span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;font-family:Serif;font-size:17px;background:linear-gradient(transparent,rgba(6,13,28,.92))}
 
+.gsnd{position:absolute;top:16px;right:16px;z-index:2;font:500 13px Golos,sans-serif;letter-spacing:.06em;color:var(--gold);background:rgba(11,24,48,.85);border:1px solid var(--lineD);padding:10px 16px;cursor:pointer}
+.sndf.live .gsnd{background:var(--gold);color:var(--navy)}
 /* ===== FOUNDER ===== */
 .fnd{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,7vw,120px);margin-top:60px;align-items:start}
 .facts div{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--lineL);font-family:Serif;font-size:clamp(20px,1.8vw,27px);line-height:1.3}
@@ -301,10 +305,12 @@ footer{padding:34px var(--pad);border-top:1px solid var(--lineD);display:flex;ju
   <div class="k rv">Работы</div>
   <h2 class="split">Ролики уровня рекламного продакшна <em>без съёмочной группы</em></h2>
   <div class="grid">
+    <figure class="rv sndf"><video data-src="a/project-v.mp4" poster="a/project-v.jpg" muted loop playsinline></video><figcaption><small>Бренд · Project V</small>Рекламный ролик · 42 секунды</figcaption><button class="gsnd">Включить звук</button></figure>
     <figure class="rv"><video data-src="a/triumph.mp4" poster="a/triumph.jpg" muted loop playsinline></video><figcaption><small>Недвижимость · Москва</small>Презентация жилого комплекса</figcaption></figure>
     <figure class="rv"><video data-src="a/santehtop.mp4" poster="a/santehtop.jpg" muted loop playsinline></video><figcaption><small>Премиум-сантехника</small>Имиджевый ролик</figcaption></figure>
-    <figure class="rv"><video data-src="a/hero-reel.mp4" poster="a/hero-reel.jpg" muted loop playsinline></video><figcaption><small>Бренд</small>Кинематографичный ролик</figcaption></figure>
-    <figure class="rv"><video data-src="a/zen-park.mp4" poster="a/zen-park.jpg" muted loop playsinline></video><figcaption><small>Девелопмент</small>Визуализация проекта</figcaption></figure>
+    <figure class="rv"><video data-src="a/bella-device.mp4" poster="a/bella-device.jpg" muted loop playsinline></video><figcaption><small>Bella Systech</small>Косметологический аппарат</figcaption></figure>
+    <figure class="rv sndf"><video data-src="a/zen-park.mp4" poster="a/zen-park.jpg" muted loop playsinline></video><figcaption><small>Девелопмент</small>Визуализация проекта</figcaption><button class="gsnd">Включить звук</button></figure>
+    <figure class="rv"><video data-src="a/bella-peel.mp4" poster="a/bella-peel.jpg" muted loop playsinline></video><figcaption><small>Bella Systech</small>Bella Peel</figcaption></figure>
     <figure class="rv"><video data-src="a/timelapse.mp4" poster="a/timelapse.jpg" muted loop playsinline></video><figcaption><small>Строительство</small>Объект с высоты</figcaption></figure>
     <figure class="rv"><video data-src="a/tennis.mp4" poster="a/tennis.jpg" muted loop playsinline></video><figcaption><small>Косметика</small>Продуктовый ролик</figcaption></figure>
   </div>
@@ -395,8 +401,9 @@ document.querySelectorAll('[data-n]').forEach(b=>co.observe(b));
 /* sound toggle */
 document.querySelectorAll('.pair figure').forEach(f=>f.addEventListener('click',()=>{
  const me=document.getElementById(f.dataset.v),ot=document.getElementById(f.dataset.v==='ru'?'hy':'ru');
- const on=me.muted;me.muted=!on;ot.muted=true;if(on){me.currentTime=0;me.play()}
+ const on=me.muted;me.muted=!on;ot.muted=true;document.querySelectorAll('.sndf').forEach(x=>{x.querySelector('video').muted=true;x.classList.remove('live');x.querySelector('.gsnd').textContent='Включить звук'});if(on){me.currentTime=0;me.play()}
  document.querySelectorAll('.pair figure').forEach(x=>{const l=x===f&&on;x.classList.toggle('live',l);x.querySelector('.snd').textContent=l?'Звук включён':'Включить звук'})}));
+document.querySelectorAll('.sndf').forEach(f=>{const v=f.querySelector('video'),b=f.querySelector('.gsnd');b.addEventListener('click',()=>{const on=v.muted;document.querySelectorAll('video').forEach(x=>{if(x!==v)x.muted=true});document.querySelectorAll('.sndf').forEach(x=>{if(x!==f){x.classList.remove('live');x.querySelector('.gsnd').textContent='Включить звук'}});document.querySelectorAll('.pair figure').forEach(x=>{x.classList.remove('live');x.querySelector('.snd').textContent='Включить звук'});v.muted=!on;if(on){v.currentTime=0;v.play()}f.classList.toggle('live',on);b.textContent=on?'Звук включён':'Включить звук'})});
 /* nav */
 const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
 
